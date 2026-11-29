@@ -173,3 +173,41 @@ The US$4,750 invoice/PO automation, US$1,500 Azure invoice automation and US$100
 
 ### Prototype and commercial truth
 CSV reconciliation remains the only implemented B2B data worker. No PDF/OCR, XLSX, email ingestion, bank statement matching, multi-source matching or labelled 20-case accuracy benchmark. No Android-device run, 24-hour soak, real customer data, outreach, bid, contract, sale, payment or revenue. Next: build a 20-case labelled synthetic two-file invoice/payment-export reconciliation benchmark and measure precision/recall, false positives/negatives, unmatched cases and processing time.
+
+
+## Update — 2026-11-29 (new AP exception and reconciliation demand)
+
+### Genuinely new public demand signals vs 2026-11-28
+- Upwork **Bookkeeping agency needed to demonstrate accounts payable exceptions**: listing displayed US$500 fixed price, 5–10 proposals, 0 interviews, and a request for two AP operators from one bookkeeping agency to walk through 10–15 sample invoices (including missing PO and delayed approval). The buyer says fictional invoices can be supplied and recording consent will be agreed in advance. This is a paid workflow-research/exception-mapping signal, not a request to build or buy an Advait product. Confidence: medium-high for listing details shown; no award/payment evidence. URL: https://www.upwork.com/freelance-jobs/apply/Bookkeeping-agency-needed-demonstrate-accounts-payable-exceptions_~022126181035194558400/
+- Upwork **Expert Bookkeeper for AR/AP Cleanup & Reconciliation**: listing displayed an India-based buyer (Mohali), posted yesterday, US$10–15/hour, less than 30 hours/week for 1–3 months, 20–50 proposals. Scope includes cleaning AR/AP records, identifying discrepancies and correcting entries. This is direct service-demand evidence but requires professional bookkeeping and record changes; Advait's current read-only CSV tool cannot fulfil the full scope. Confidence: medium for listing and displayed activity; no award/payment evidence. URL: https://www.upwork.com/freelance-jobs/apply/Expert-Bookkeeper-for-Cleanup-Reconcilation_~022125667279294629964/
+- TheEliteJob **PDF Invoice Data Transcription & Extraction Intern** (posted 25 Nov): asks for vendor/tax ID/invoice/date/amount extraction, OCR correction, GST arithmetic checks and routing illegible scans to exception handlers. This is an adjacent hiring signal, not a B2B customer contract. Confidence: low-medium; source is a job board and employer identity was not independently checked. URL: https://in.theelitejob.com/job/1309/pdf-invoice-data-transcription-extraction-intern-f5967e
+
+### Continuing signals — not new today
+- Freelancer India project 40838502, **Excel Invoice Data Reconciliation**, remains open in the latest search snapshot with two proposals; it was already captured on 2026-11-28, so it is not counted as a new item. It asks for PDF/scanned invoice line items and bank/payment-record matching. URL: https://www.freelancer.in/projects/data-analysis/excel-invoice-data-reconciliation
+- Upwork ~300-invoice monthly intake/duplicate-check brief from 2026-11-28 is also a continuing signal, not a new listing today.
+- Moneycontrol's 2026-08-03 analysis of AI Accountant's 2,400+ demo sample (69.6% cited bill/AP processing as a major challenge) remains older background evidence, not a newly published survey. URL: https://www.moneycontrol.com/news/business/markets/nearly-70-of-indian-businesses-still-depend-on-manual-invoice-processing-ai-accountant-13991838.html
+
+### Ranking revision vs 2026-11-28
+1. **CSV-based AP exception triage for small distributors/bookkeeping teams** — strongest fit to current prototype and reinforced by the new missing-PO/delayed-approval workflow signal. Scope must stay read-only: duplicates, missing references, amount/vendor differences and evidence rows; no bookkeeping corrections.
+2. **Invoice-to-bank/payment-export reconciliation (read-only)** — strong direct buyer demand from the continuing India listing; not implemented and requires two-file matching.
+3. **Invoice–PO–GRN matching** — strong recurring category signal, but current code only checks supplied invoice/PO reference, vendor and total amount; it does not implement line-item or GRN matching.
+4. **PDF/OCR invoice extraction with human exception queue** — demand exists, but extraction/OCR is not implemented.
+5. **Full AR/AP cleanup or posting to accounting systems** — deprioritized for now: requires qualified bookkeeping judgment, sensitive access and modifying financial records; outside current safe capability.
+6. **Generic CSV cleanup** — lower priority due price competition and weak differentiation.
+
+Ranking is a qualitative product-fit judgment, not a market-size or revenue forecast.
+
+### Repository and CI checkpoint
+- Canonical repository main head before this update: f22ba80dbd2339968a6573140b67b40f62b0fdd9 (Nov 28 report, documentation-only; commit signature is unsigned).
+- Latest production-code commit remains bedeb1e926e20a2c8b0fa92a2d2fe443c9f95b0e (security hardening; signature verified).
+- Offline tests Run #290, triggered by documentation commit f22ba80dbd23, completed SUCCESS. GitHub job-step summaries show all test and smoke steps completed successfully, including harness, engine unit tests, B2B reconciliation tests, phone-compatible runtime checks, SQLite ledger soak and Advait self-run. The step-summary endpoint does not expose aggregate unittest counts; do not infer a new total from it.
+- Earlier Offline Run #283's actual logs recorded 84 unit tests + 10 separate harness checks. Current B2B test source contains 16 test methods; the B2B test command also succeeded in Run #290.
+- My Brain's B2B submodule remains pinned at e6b52df9f7e9a2e8690217ace813e2e29b65b244, behind the latest 100X hardening commit bedeb1e926e2. Do not update the other repository without owner approval.
+
+### Prototype and commercial truth
+- Current B2B worker is deterministic, CSV-only, standard-library Python. It validates invoice IDs/vendor/amount/PO reference and supplied PO vendor/amount, flags duplicates/missing values/mismatches, bounds input/output, rejects symlinked input, writes private exclusive outputs and avoids overwrites.
+- Current B2B test file contains 16 tests; the B2B test step passed in Offline Run #290.
+- No PDF/OCR, XLSX, email ingestion, bank/payment statement matching, line-item/GRN matching or labelled 20-case accuracy benchmark.
+- No Android-device test or 24-hour soak on the user's phone. No real customer files, customer outreach, bid, contract, sale, payment or revenue.
+- Financial artifact vault remains unencrypted at rest and owner identity/approval integration is incomplete; sensitive customer finance data remains blocked.
+- Next: create 20 labelled synthetic invoice/PO/payment-export cases, define expected paid/partial/unpaid/mismatch states, and measure precision, recall, false positives/negatives and processing time before adding OCR.
