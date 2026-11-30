@@ -211,3 +211,43 @@ Ranking is a qualitative product-fit judgment, not a market-size or revenue fore
 - No Android-device test or 24-hour soak on the user's phone. No real customer files, customer outreach, bid, contract, sale, payment or revenue.
 - Financial artifact vault remains unencrypted at rest and owner identity/approval integration is incomplete; sensitive customer finance data remains blocked.
 - Next: create 20 labelled synthetic invoice/PO/payment-export cases, define expected paid/partial/unpaid/mismatch states, and measure precision, recall, false positives/negatives and processing time before adding OCR.
+
+
+## Update — 2026-11-30 (new invoice QA, Tally backlog and receivables evidence)
+
+### Genuinely new marketplace signals vs 2026-11-29
+- Freelancer **Invoice Verification & Spreadsheet Entry**, project 40839744: public page showed open, posted about 27 minutes before capture, ₹1,500–₹12,500 budget, 24 proposals and average bid ₹3,468. Buyer asks for supplier invoice PDFs/JPGs to be transcribed into Excel/Google Sheets, totals checked and inconsistencies placed in a clarification log. Direct page: https://www.freelancer.in/projects/administrative-support/invoice-verification-spreadsheet-entry . Confidence high for the listing snapshot; no award/payment evidence. Strong product-fit signal, but PDF/JPG OCR is not implemented and competition is already high.
+- Freelancer **Tally Prime Data Entry & Reconciliation**, project 40839583: page showed open, posted about 3 hours before capture, ₹1,500–₹12,500 budget, 20 proposals and average bid ₹5,113. Buyer wants Excel/CSV sales and purchase invoices, payments, receipts, bank movements and inventory adjustments posted into Tally, with tax classifications and bank matching. Direct page: https://www.freelancer.in/projects/financial-analysis/tally-prime-data-entry-reconciliation . Confidence high for listing details; no award/payment evidence. The requested Tally posting, inventory updates and tax classifications are outside the current read-only prototype. Potential narrow fit is pre-import validation only.
+- Upwork **Zoho Books Setup & E-Commerce Bookkeeper (India GST, Amazon/Flipkart, COGS)**: search result shows an Indian e-commerce brand with fewer than 300 orders/month seeking Zoho setup, marketplace settlement reconciliation, SKU-level inventory/COGS, GST and TCS reporting. Budget shown US$100 fixed for setup, with ongoing retainer to be quoted; 5–10 proposals and one interview shown. URL: https://www.upwork.com/freelance-jobs/apply/Zoho-Books-Setup-Commerce-Bookkeeper-India-GST-Amazon-Flipkart-COGS_~022126313598893052797/ . Search metadata says posted 3 days ago while the page text says posted 6 hours ago; therefore it is newly surfaced in this audit but not confidently a new posting. Confidence medium for scope, low for exact posting age; no award/payment evidence. Tax filing/accounting setup is outside current scope; possible future read-only marketplace payout reconciliation only.
+- Upwork **Bookkeeping Reviewer — AI-Assisted Review**: listing asks an experienced individual accountant to validate AI-generated bookkeeping review findings; displays US$450/month and 10-client monthly review scope. URL: https://www.upwork.com/freelance-jobs/apply/Bookkeeping-Reviewer-Assisted-Review-Remote-Part-Time_~022126172512821497237/ . Search metadata says posted 3 days ago while body says posted 9 hours ago; not counted as definitely new by posting date. Confidence medium for job description, low for timing. This is a human professional review role, not a role Advait can claim to perform independently; it supports a future evidence-verification layer with qualified human sign-off.
+
+### Newly added authoritative background evidence (not a new publication)
+- Rajya Sabha Department-related Parliamentary Standing Committee on Industry, Report No. 333, presented 11 March 2026, states MSME Samadhaan had 2,56,892 applications involving ₹55,244.31 crore as of 31 Dec 2025, and cites the Economic Survey 2025–26 estimate of about ₹8.1 lakh crore in delayed MSME payments. Official PDF: https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/17/215/333_2026_3_14.pdf?source=rajyasabha . Confidence high for the committee's reported Samadhaan figures; ₹8.1 lakh crore is an Economic Survey estimate, not a direct audited receivables ledger. Newly added to our evidence set, not a newly published report.
+- Relevant passage: sections 2.51–2.53. The report also notes slow resolution through ODR. This strengthens the hypothesis for read-only MSME receivables ageing, payment matching and evidence-pack generation; it does not establish willingness to buy Advait.
+
+### Ranking revision vs 2026-11-29
+1. **CSV-first supplier invoice QA + exception/clarification log** — remains the best immediate product fit; new Freelancer listing directly asks for invoice validation and discrepancy logging. PDF/JPG intake remains missing.
+2. **Read-only invoice-to-bank/payment-export reconciliation and overdue ageing** — strengthened by new Tally backlog demand and official MSME delayed-payment evidence; not implemented.
+3. **E-commerce marketplace settlement reconciliation (Amazon/Flipkart payouts to orders/bank)** — newly surfaced candidate; under-300-order Indian seller signal, but requires marketplace exports and careful treatment of GST/TCS/COGS. Not implemented.
+4. **Tally pre-import validation** — new candidate derived from the Tally backlog listing; do not post vouchers or modify books.
+5. **AI-bookkeeping review evidence layer** — emerging signal, but professional accounting judgment must remain with a qualified human.
+6. **Full bookkeeping, Tally/Zoho posting, GST filing or automated vendor payments** — out of current scope and requires separate owner approval and qualified professional oversight.
+
+Ranking is qualitative product fit, not market-size or revenue forecast.
+
+### Repository and CI checkpoint
+- 100X main head before this report: **9151d18ca932a2996b83cf540e6eee052e32a147** (Nov 29 report-only commit; GitHub marks unsigned). Previous documentation commit **34cc40288f741dad10c14c4c8d430ea5b8eda910** is also unsigned.
+- Latest production-code commit remains **bedeb1e926e20a2c8b0fa92a2d2fe443c9f95b0e**, GitHub signature verified.
+- Offline tests Run **#292** (ID 46209574277) completed SUCCESS on commit 9151d18ca932. Actual job logs show **86 unittest cases passed** across suites and **10/10 harness checks passed**. B2B suite specifically: **16/16**. Job steps also passed atlas validation, SCEE/HTTP smoke, SQLite lifecycle/short soak, phone-compatible CI check and Advait self-run. Run: https://github.com/kautilyamehra4436-cmyk/advait-100x-research-audit/actions/runs/46209574277 .
+- Self-run log: one low-risk task completed, one high-risk task marked needs_approval; ledger_integrity=true; payment_actions=false. The short CI soak is not a 24-hour soak. Phone-compatible checks ran on ephemeral GitHub Actions infrastructure, not the owner's Android phone.
+- My Brain head remains **13b99f4434f972c30487e2e6bcd6dcd78473e118**; its vendor/advait_b2b submodule remains pinned to **e6b52df9f7e9a2e8690217ace813e2e29b65b244**, behind 100X hardening bedeb1e926e2. No My Brain update was made.
+- No production code or benchmark was changed/run on 2026-11-30.
+
+### Prototype and commercial truth
+- Current B2B worker remains deterministic CSV-only Python. It checks invoice IDs, vendor, amount and supplied PO references; flags duplicates, missing/invalid values and mismatches; applies bounded input/output, symlink rejection, private output and no-overwrite protections.
+- No PDF/OCR, XLSX, bank/payment matching, marketplace settlement matching, Tally/Zoho integration, 20-case labelled benchmark, precision/recall or false-positive/negative measurements.
+- My Brain financial artifact vault remains unencrypted at rest and authenticated owner identity/approval integration remains incomplete; sensitive customer financial files remain blocked.
+- No Android-device test or 24-hour phone soak. No customer outreach, bid, real customer data processing, contract, sale, payment or revenue.
+
+### Next action
+Build and run a **20-case labelled synthetic invoice + payment-export reconciliation benchmark**. Predefine paid, partial, unpaid, duplicate, overpaid, unmatched and amount-mismatch outcomes; measure precision, recall, false positives/negatives, unmatched cases and processing time. Keep marketplace payout matching as a later extension.
