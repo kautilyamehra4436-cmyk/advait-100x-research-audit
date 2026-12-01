@@ -53,3 +53,6 @@ This repository is the canonical cross-project blueprint and evidence hub. My Br
 - [Open-Source Maker & Customer Intelligence](OPEN_SOURCE_MAKER_CUSTOMER_INTELLIGENCE.md) — tool purpose, maker/customer matching, license/security review gates.
 - [Advait Sovereign Server Blueprint](ADVAIT_SOVEREIGN_SERVER_BLUEPRINT.md) — local-first server architecture and safety gates.
 - [Live server-tool scan](reports/ADVAIT_SERVER_TOOL_LIVE_SCAN_2026-11-26.md) — public GitHub metadata and README review.
+
+
+- [Advait B2B daily report — 1 Dec 2026](B2B_DAILY_REPORT_2026-12-01.md) — new multi-location reconciliation and construction evidence, verified Run #294.
