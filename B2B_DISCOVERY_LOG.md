@@ -251,3 +251,39 @@ Ranking is qualitative product fit, not market-size or revenue forecast.
 
 ### Next action
 Build and run a **20-case labelled synthetic invoice + payment-export reconciliation benchmark**. Predefine paid, partial, unpaid, duplicate, overpaid, unmatched and amount-mismatch outcomes; measure precision, recall, false positives/negatives, unmatched cases and processing time. Keep marketplace payout matching as a later extension.
+
+## Update — 2026-12-01 (multi-location reconciliation and construction evidence)
+
+### Genuinely new public buyer signals vs 2026-11-30
+- Upwork **Xero Bookkeeping and Reconciliation — four service centres**: https://www.upwork.com/freelance-jobs/apply/Xero-Bookkeeping-and-Reconciliation_~022127389332190665952/ . Buyer brief asks for Xero bank reconciliation, daily sales-to-invoice/payment matching, Square/card settlement, fees/refunds, debtors and discrepancy management across four centres. Listing states about 50 daily sales transactions total, four hours per business day and AUD $100/day SLA, while page header also displays US$1,000 fixed-price budget. Snapshot says posted 2 hours ago but heading date is 30 Nov 2026; exact posting timestamp/timezone is uncertain. 50+ proposals, 0 interviews. Confidence medium-high for scope, medium for commercial-field interpretation. No award/payment evidence. Potential narrow fit: read-only multi-location sales/bank/merchant-settlement exception report; no Xero posting, collections, refunds or adjustments.
+- Upwork **Construction Project Accounting**: https://www.upwork.com/freelance-jobs/apply/Construction-Project-Accounting_~022126876567209455560/ . Buyer wants invoice/receipt to procurement-schedule and bank-payment matching across multiple versions and accounts, plus unmatched-payment and variation registers/open questions. Listing displays US$100 fixed price, 50+ proposals, 0 interviews; buyer history shows $22K spend/86 hires. Snapshot says posted 15 hours ago while title metadata dates it 29 Nov; treat as newly surfaced in this audit, not confidently a last-24h posting. Confidence medium-high for brief, no award/payment evidence. Potential fit: source-linked matching and exception evidence workbook only; construction accounting/loan/interest/GST conclusions remain with qualified human.
+- Freelancer India **Excel Invoice Data Reconciliation** was re-surfaced but already present in 28–30 Nov evidence; not counted as new: https://www.freelancer.in/projects/data-analysis/excel-invoice-data-reconciliation .
+- Zoho Books/Amazon/Flipkart listing is also prior evidence, not new today.
+- No new official MSME/public-sector statistic was found. Rajya Sabha Report 333 (11 Mar 2026) remains background evidence, not a new publication: https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/17/215/333_2026_3_14.pdf?source=rajyasabha .
+
+### Ranking revision vs 2026-11-30
+1. CSV-first supplier invoice QA + exception log — still the nearest implemented product fit; OCR remains absent.
+2. **NEW: multi-location read-only sales/bank/merchant-settlement reconciliation** — buyer demand signal from four service centres and Square/card settlements; not implemented.
+3. Read-only invoice-to-payment reconciliation/overdue evidence pack — supported by prior listings and MSME background evidence; not implemented.
+4. **NEW: construction project document evidence pack** — source-linked invoice/procurement/bank matching and unmatched/variation register only; no accounting conclusions.
+5. Marketplace settlement reconciliation — prior candidate, no new evidence today.
+6. Xero/Tally/Zoho posting, collections, tax filing, refunds and vendor payments — out of scope.
+
+Ranking remains qualitative product fit, not market-size or revenue forecast.
+
+### Repository and CI checkpoint
+- Before today's documentation changes, 100X main head was **d858934e5762037d8e07b7e4ba09eaddc1821ed9** (Nov 30 report commit, unsigned); previous Discovery Log commit **af7647edb5062da44a786f9735d825618956f820** (unsigned).
+- Latest production-code commit remains **bedeb1e926e20a2c8b0fa92a2d2fe443c9f95b0e**, GitHub signature verified; no production code change today.
+- Offline CI **Run #294**, ID **46330113197**, completed SUCCESS on checkout ref d858934e5762037d8e07b7e4ba09eaddc1821ed9. Actual logs show **86 unittest cases PASS**, **10/10 harness checks PASS**, and B2B suite **16/16 PASS**. Steps included atlas validation, SCEE/HTTP smoke, phone-compatible runtime check, SQLite lifecycle/short soak and Advait offline self-run. Run: https://github.com/kautilyamehra4436-cmyk/advait-100x-research-audit/actions/runs/46330113197 .
+- Self-run: one low-risk calculation task done; one high-risk task needs_approval; ledger_integrity=true; external_network_actions=false; payment_actions=false. The soak was only 3 ticks, not 24 hours. Phone check was on ephemeral GitHub runner, not the owner's Android device.
+- My Brain latest visible commit remains **13b99f4434f972c30487e2e6bcd6dcd78473e118** (26 Nov); no newer My Brain commit found. Previously verified B2B submodule pin **e6b52df9f7e9a2e8690217ace813e2e29b65b244** remains behind 100X hardening; no My Brain update made.
+
+### Prototype, safety and commercial truth
+- Current B2B worker remains deterministic standard-library Python, CSV-only. It checks invoice ID/vendor/amount/supplied PO reference and amount/vendor; flags duplicates/missing/invalid/mismatch; input/output limits, symlink rejection, private output and no-overwrite protections exist.
+- Current B2B suite has 16 tests; all passed in Run #294.
+- No PDF/OCR, XLSX multi-sheet, bank/card/Square/Xero matching, construction procurement schedule matching or labelled 20-case benchmark. No precision/recall/false-positive/negative or timing benchmark.
+- Financial artifact vault at-rest encryption and authenticated owner identity/approval integration remain incomplete; sensitive customer finance data remains blocked.
+- No Android-device validation or 24-hour phone soak. No outreach, bid, real customer-data processing, purchase, paid API, credential use, contract, sale, payment or revenue.
+
+### Next action
+Create and run 20 labelled synthetic invoice + payment-export pairs. Lock expected paid, partial, unpaid, duplicate, overpaid, unmatched and amount-mismatch states first; measure precision, recall, false positives/negatives and processing time. Only after this baseline, design a multi-location/Square adapter.
